@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadar Aamantran - DAV Public School, Buxar</title>
+    <!-- Google Fonts for elegant typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Marcellus&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-dark: #AA7C11;
+            --gold-light: #F3E5AB;
+            --navy-blue: #0A2240;
+            --maroon: #6B1D2F;
+            --text-dark: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f5f2eb;
+            font-family: 'Marcellus', serif;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Invitation Card Container */
+        .invitation-card {
+            background: #fffdf9;
+            background-image: radial-gradient(circle, rgba(255,253,249,1) 0%, rgba(247,241,227,0.6) 100%);
+            width: 100%;
+            max-width: 800px;
+            border: 15px solid transparent;
+            border-image: linear-gradient(to bottom right, var(--gold-dark), var(--gold-light), var(--gold-dark)) 15;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            position: relative;
+            padding: 40px 30px;
+            overflow: hidden;
+        }
+
+        /* Decorative Background Elements simulated via CSS */
+        .invitation-card::before {
+            content: '';
+            position: absolute;
+            top: 5px; left: 5px; right: 5px; bottom: 5px;
+            border: 2px solid var(--gold-primary);
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-container {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: #fff;
+            padding: 8px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+            border: 3px solid var(--gold-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .organization-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+            line-height: 1.4;
+            text-transform: uppercase;
+        }
+
+        .organization-title .highlight-red {
+            color: var(--maroon);
+        }
+
+        .organization-title .zone-info {
+            font-size: 1rem;
+            color: var(--navy-blue);
+            margin-top: 3px;
+        }
+
+        /* Sadar Aamantran Badge */
+        .aamantran-badge {
+            background: linear-gradient(135deg, #0f2b48 0%, #061627 100%);
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 50px;
+            width: fit-content;
+            margin: 20px auto;
+            text-align: center;
+            border: 3px solid var(--gold-primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .aamantran-badge h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            color: var(--gold-light);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .aamantran-badge h2 {
+            font-size: 1.5rem;
+            margin-top: 5px;
+            font-weight: normal;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        /* Tagline / Shlok */
+        .tagline {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--maroon);
+            font-weight: bold;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        /* Programme Title */
+        .programme-box {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .programme-title-en {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--maroon);
+            letter-spacing: 0.5px;
+        }
+
+        .programme-title-hi {
+            background: var(--navy-blue);
+            color: var(--gold-light);
+            display: inline-block;
+            padding: 6px 25px;
+            font-size: 1.3rem;
+            border-radius: 4px;
+            margin-top: 8px;
+            border: 1px solid var(--gold-primary);
+        }
+
+        /* Event Details (Date, Venue, Time) */
+        .event-details {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            max-width: 550px;
+            margin: 25px auto;
+            background: rgba(212, 175, 55, 0.08);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--gold-primary);
+            border-right: 5px solid var(--gold-primary);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            font-size: 1.15rem;
+            color: var(--navy-blue);
+            font-weight: 600;
+        }
+
+        .detail-item .icon {
+            margin-right: 15px;
+            font-size: 1.4rem;
+            color: var(--maroon);
+            width: 25px;
+            text-align: center;
+        }
+
+        .detail-item .value-highlight {
+            color: var(--maroon);
+            font-weight: 700;
+        }
+
+        /* Vedas Section */
+        .vedas-heading {
+            text-align: center;
+            background: linear-gradient(90deg, transparent, var(--navy-blue), transparent);
+            color: var(--gold-light);
+            padding: 5px 0;
+            font-size: 1.1rem;
+            margin: 30px 0 15px 0;
+            letter-spacing: 1px;
+        }
+
+        .vedas-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .veda-card {
+            background: #fff;
+            border: 1px solid #e0d8c3;
+            border-radius: 6px;
+            padding: 12px 8px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .veda-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .veda-book {
+            width: 50px;
+            height: 65px;
+            margin: 0 auto 10px;
+            border-radius: 3px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            box-shadow: 2px 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .bg-rigveda { background: linear-gradient(135deg, #a71d1d, #630707); }
+        .bg-yajurveda { background: linear-gradient(135deg, #1d7a1d, #084408); }
+        .bg-samaveda { background: linear-gradient(135deg, #1d5ca7, #072f5c); }
+        .bg-atharvaveda { background: linear-gradient(135deg, #6a1da7, #37075c); }
+
+        .veda-title {
+            font-weight: 700;
+            color: var(--navy-blue);
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .veda-desc {
+            font-size: 0.75rem;
+            color: #555;
+            line-height: 1.3;
+        }
+
+        /* Quote / Moto Section */
+        .motto-banner {
+            background: var(--maroon);
+            color: var(--gold-light);
+            text-align: center;
+            padding: 10px;
+            font-size: 1.1rem;
+            font-style: italic;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* Mantra Section */
+        .mantra-section {
+            text-align: center;
+            background: #fff9eb;
+            border: 1px dashed var(--gold-primary);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+
+        .mantra-title {
+            font-weight: bold;
+            color: var(--maroon);
+            margin-bottom: 5px;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mantra-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Footer Compliments */
+        .footer-compliments {
+            text-align: center;
+            border-top: 1px solid #e0d8c3;
+            padding-top: 20px;
+        }
+
+        .compliments-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--gold-dark);
+            margin-bottom: 5px;
+        }
+
+        .footer-org {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .footer-venue {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--navy-blue);
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-note {
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--maroon);
+            margin-top: 8px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .vedas-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .invitation-card {
+                padding: 25px 15px;
+            }
+            .aamantran-badge h1 {
+                font-size: 1.4rem;
+            }
+            .programme-title-en {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitation-card">
+        
+        <!-- Header -->
+        <div class="header">
+            <!-- Dynamic Logo Insertion from URL -->
+            <div class="logo-container">
+                <img src="https://davrecruit.davcmc.in/assets/img/logo.png" alt="DAV Logo">
+            </div>
+            <div class="organization-title">
+                DAV COLLEGE MANAGING COMMITTEE, NEW DELHI<br>
+                <span class="highlight-red">DAV CENTRE FOR ACADEMIC EXCELLENCE</span><br>
+                <div class="zone-info">REGIONAL TRAINING CENTRE, BIHAR ZONE-J</div>
+            </div>
+        </div>
+
+        <!-- Sadar Aamantran Badge -->
+        <div class="aamantran-badge">
+            <h1>SADAR AAMANTRAN</h1>
+            <h2>सादर आमन्त्रणम्</h2>
+        </div>
+
+        <!-- Tagline Shlok -->
+        <div class="tagline">“ विद्या ददाति विनयं ”</div>
+
+        <!-- Programme Title -->
+        <div class="programme-box">
+            <div class="programme-title-en">TWO DAYS CAPACITY BUILDING PROGRAMME</div>
+            <div class="programme-title-hi">द्विदिवसीय क्षमता-विकास कार्यशाला</div>
+        </div>
+
+        <!-- Updated Event Details Dashboard -->
+        <div class="event-details">
+            <div class="detail-item">
+                <span class="icon">📅</span>
+                <span>Date: <span class="value-highlight">13th & 15th June, 2026</span></span>
+            </div>
+            <div class="detail-item">
+                <span class="icon">📍</span>
+                <span>Venue: <span class="value-highlight">DAV PUBLIC SCHOOL, BUXAR</span></span>
+            </div>
+            <div class="detail-item">
+                <span class="icon">🕒</span>
+                <span>Reporting Time: <span class="value-highlight">07:30 AM (13th June 2026)</span></span>
+            </div>
+        </div>
+
+        <!-- Chaturveda Heading -->
+        <div class="vedas-heading">चतुर्वेदा: – ज्ञान के चार अमृत स्रोत</div>
+
+        <!-- Vedas Grid Layout -->
+        <div class="vedas-grid">
+            <!-- Rigveda -->
+            <div class="veda-card">
+                <div class="veda-book bg-rigveda">ऋग्वेदः</div>
+                <div class="veda-title">ऋग्वेदः (Rigveda)</div>
+                <div class="veda-desc">ज्ञान, प्रज्ञा एवं वैदिक ऋचाओं का स्रोत</div>
+            </div>
+            <!-- Yajurveda -->
+            <div class="veda-card">
+                <div class="veda-book bg-yajurveda">यजुर्वेदः</div>
+                <div class="veda-title">यजुर्वेदः (Yajurveda)</div>
+                <div class="veda-desc">कर्म, यज्ञ एवं अनुशासन का मार्ग</div>
+            </div>
+            <!-- Samaveda -->
+            <div class="veda-card">
+                <div class="veda-book bg-samaveda">सामवेदः</div>
+                <div class="veda-title">सामवेदः (Samaveda)</div>
+                <div class="veda-desc">संगीत, सामंजस्य एवं आध्यात्मिकता</div>
+            </div>
+            <!-- Atharvaveda -->
+            <div class="veda-card">
+                <div class="veda-book bg-atharvaveda">अथर्ववेदः</div>
+                <div class="veda-title">अथर्ववेदः (Atharvaveda)</div>
+                <div class="veda-desc">जीवनोपयोगी ज्ञान एवं कल्याण</div>
+            </div>
+        </div>
+
+        <!-- Motto Banner -->
+        <div class="motto-banner">
+            "Together We Learn, Together We Grow, Together We Inspire"
+        </div>
+
+        <!-- Shanti Mantra Box -->
+        <div class="mantra-section">
+            <div class="mantra-title">शान्ति मन्त्र</div>
+            <div class="mantra-text">
+                ॐ सह नाववतु । सह नौ भुनक्तु । सह वीर्यं करवावहै ।<br>
+                तेजस्विनावधीतमस्तु मा विद्विषावहै ॥ ॐ शान्तिः शान्तिः शान्तिः ॥
+            </div>
+        </div>
+
+        <!-- Footer / Invitation Compliments -->
+        <div class="footer-compliments">
+            <div class="compliments-title">With Best Compliments</div>
+            <div class="footer-org">
+                DAV CENTRE FOR ACADEMIC EXCELLENCE<br>
+                DAV COLLEGE MANAGING COMMITTEE, NEW DELHI
+            </div>
+            <div class="footer-venue">DAV PUBLIC SCHOOL, BUXAR</div>
+            <div class="footer-note">• We look forward to your gracious presence •</div>
+        </div>
+
+    </div>
+
+</body>
+</html>
