@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DAV ICT CBP 2027 | Interactive Presentation</title>
+<meta name="description" content="Activity-based ICT Capacity Building Programme, Bihar Zone–J. Three interactive sessions with detailed practice instructions.">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark" aria-hidden="true">DAV</div><div><strong>ICT Capacity Building Programme</strong><span>BIHAR ZONE–J · PHASE II · 2026–27</span></div></div>
+  <div class="top-actions">
+    <label class="view-picker" for="viewMode"><span>View</span><select id="viewMode" title="Choose presentation layout" aria-label="Choose presentation layout"><option value="auto">Auto</option><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></label>
+    <button id="outlineToggle" class="iconbtn mobile" title="Toggle slide outline" aria-label="Toggle slide outline"><span>☰</span></button>
+    <button id="resources" class="btn subtle"><span class="icon">▤</span><span>Resources</span></button>
+    <button id="present" class="btn primary"><span class="icon">⛶</span><span>Present</span></button>
+  </div>
+</header>
+<div class="shell">
+<button id="outlineBackdrop" aria-label="Close slide outline" tabindex="-1" hidden></button>
+<aside id="sidebar" aria-label="Presentation outline">
+  <div class="sidebar-top"><div class="sidebar-label">SESSION OUTLINE</div><div class="progress-text" id="doneCount"></div><button id="outlineClose" class="iconbtn" aria-label="Close slide outline">×</button></div>
+  <div class="progress-track"><div id="doneBar"></div></div>
+  <label class="search"><span>⌕</span><input id="search" placeholder="Find a slide…" aria-label="Find a slide"></label>
+  <nav id="outline"></nav>
+  <div class="sidebar-foot"><div class="avatar">VB</div><div><strong>Vijay Bhushan Singh</strong><span>Resource Person · DAV Buxar</span></div></div>
+</aside>
+<main class="workspace">
+  <div class="workspace-head"><div id="breadcrumb"></div><div id="slideCounter"></div></div>
+  <div class="mobile-session-bar"><button id="mobileOutline" class="mobile-outline-btn" aria-label="Open all slides">☰ <span>Slides</span></button><div class="mobile-slide-progress"><div><strong id="mobileSlideName"></strong><span id="mobileSlideCount"></span></div><div class="mobile-track"><i id="mobileProgress"></i></div></div></div>
+  <div id="deck" class="deck" aria-live="polite"></div>
+  <div class="control-bar">
+    <div class="nav-controls"><button id="exitPresent" class="btn subtle" title="Exit full-screen presentation">Exit presentation</button><button id="prev" class="btn subtle" title="Previous slide (Left arrow)">‹ <span>Previous</span></button><button id="next" class="btn primary" title="Next slide (Right arrow)"><span>Next slide</span> ›</button></div>
+    <div class="pagination" id="pagination" aria-label="Slide navigation"></div><button id="mobileJump" class="btn subtle" aria-label="Open slide list"><span>Slides</span></button>
+    <div class="timer" id="timerBar"><span class="timer-symbol">◷</span><span id="clock">00:00</span><button id="timerPlay" class="timer-btn" title="Start or pause activity timer">Start</button><button id="timerReset" class="timer-btn iconbtn" title="Reset activity timer" aria-label="Reset activity timer">↻</button></div>
+  </div>
+  <section id="detailPanel" class="details" hidden></section>
+  <footer class="workspace-footer"><span>DAV Public School, Dhanupara, Ara · 4–5 January 2027</span><span>Use ← → to navigate · F for full screen</span></footer>
+</main>
+</div>
+</div>
+<dialog id="resourceDialog"><div class="dialog-head"><div><div class="eyebrow">TRAINING KIT</div><h2>Session resources</h2><p>Download the original editable files, practice data and printables.</p></div><button id="closeDialog" class="iconbtn" aria-label="Close resources">×</button></div><div id="resourceList"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>
